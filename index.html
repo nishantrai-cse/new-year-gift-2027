@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year Gift 2027 ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ background:radial-gradient(circle,#65118c,#210039,#080014);
+ color:white;text-align:center;font-family:Arial;
+}
+.container{position:relative;z-index:2;padding:25px 12px}
+h1{color:gold;text-shadow:0 0 15px gold;font-size:27px}
+#count{font-size:85px;color:#ffdf00;margin:30px}
+.gift{font-size:115px;animation:bounce 1s infinite}
+@keyframes bounce{50%{transform:translateY(-15px) rotate(5deg)}}
+
+#surprise{display:none;animation:open 1.3s ease}
+@keyframes open{
+ from{transform:scale(.3);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+.photo{
+ width:105px;height:125px;object-fit:cover;
+ border:3px solid gold;border-radius:14px;
+ box-shadow:0 0 18px gold;
+ transition:opacity .4s;
+}
+.slider{
+ display:flex;justify-content:center;align-items:center;
+ gap:14px;margin:20px auto;
+}
+.arrow{
+ border:0;border-radius:50%;width:36px;height:36px;
+ background:gold;color:#310044;font-size:20px;
+}
+.message{font-size:18px;line-height:1.7;color:#ffe6ae}
+#photoNumber{color:gold;font-size:13px}
+.flowers{font-size:27px;margin:18px}
+canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
+.fall{
+ position:fixed;top:-35px;z-index:3;
+ animation:fall linear forwards;pointer-events:none;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="container">
+
+<h1>🎁 A Special Gift For You 🎁</h1>
+
+<div id="count">5</div>
+<div class="gift" id="gift">🎁</div>
+<p id="wait">Your surprise is coming... ❤️</p>
+
+<div id="surprise">
+
+<h1>🎉 HAPPY NEW YEAR 2027 🎉</h1>
+<p>Beautiful Memories Forever ❤️</p>
+
+<div class="slider">
+ <button class="arrow" onclick="previous()">❮</button>
+ <img id="slide" class="photo" alt="Memory">
+ <button class="arrow" onclick="next()">❯</button>
+</div>
+
+<p id="photoNumber">Photo 1 / 8</p>
+
+<div class="message">
+ ❤️ May your year be full of happiness ❤️<br>
+ ✨ New dreams, new hopes, new beginnings ✨<br>
+ 🌹 Keep smiling and stay blessed 🌹
+</div>
+
+<div class="flowers">🌸 🌹 💐 🌷 🌺</div>
+
+<h2 style="color:gold">Welcome 2027 ❤️</h2>
+<p>🎆 Lots of Love 🎆</p>
+
+</div>
+</div>
+
+<script>
+
+// YOUR 8 PHOTOS
+const photos = [
+ "https://i.postimg.cc/dQj0wwd3/Snapchat-577603852.jpg",
+ "https://i.postimg.cc/jKD0TsHX/IMG-20261116-095421.jpg",
+ "https://i.postimg.cc/rcDXT819/Screenshot-20261205-231028.jpg",
+ "https://i.postimg.cc/DFSkh2rP/Snapchat-1894172642.jpg",
+ "https://i.postimg.cc/KF1SbZP7/Snapchat-443981515.jpg",
+ "https://i.postimg.cc/hnyWNJd5/Snapchat-470031350.jpg",
+ "https://i.postimg.cc/51LgLTbC/Snapchat-140494420.jpg",
+ "https://i.postimg.cc/pxzCz4Rn/Snapchat-1767621232.jpg"
+];
+
+let current = 0;
+let slideTimer;
+
+// PHOTO SLIDER
+function showPhoto(){
+ const img = document.getElementById("slide");
+ img.style.opacity = 0;
+
+ setTimeout(()=>{
+  img.src = photos[current];
+  img.style.opacity = 1;
+  document.getElementById("photoNumber").innerText =
+   `Photo ${current+1} / ${photos.length} ❤️`;
+ },200);
+}
+
+function next(){
+ current = (current+1)%photos.length;
+ showPhoto();
+}
+
+function previous(){
+ current = (current-1+photos.length)%photos.length;
+ showPhoto();
+}
+
+// AUTOMATIC SLIDE EVERY 3 SECONDS
+function startSlideshow(){
+ showPhoto();
+ slideTimer = setInterval(next,3000);
+}
+
+// PRELOAD PHOTOS
+photos.forEach(url=>{
+ const image = new Image();
+ image.src = url;
+});
+
+// 5 SECOND COUNTDOWN
+let n = 5;
+const countdown = setInterval(()=>{
+ n--;
+ document.getElementById("count").innerText = n;
+
+ if(n === 0){
+  clearInterval(countdown);
+
+  document.getElementById("count").style.display="none";
+  document.getElementById("gift").style.display="none";
+  document.getElementById("wait").style.display="none";
+  document.getElementById("surprise").style.display="block";
+
+  startSlideshow();
+  startFireworks();
+  startFlowers();
+ }
+},1000);
+
+// FIREWORKS ANIMATION
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+let particles=[];
+
+function firework(){
+ let x=Math.random()*canvas.width;
+ let y=Math.random()*canvas.height*.55;
+
+ for(let i=0;i<55;i++){
+  let a=Math.random()*Math.PI*2;
+  let s=Math.random()*5+2;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(a)*s,
+   vy:Math.sin(a)*s,
+   life:60,
+   color:`hsl(${Math.random()*360},100%,65%)`
+  });
+ }
+}
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ for(let i=particles.length-1;i>=0;i--){
+  let p=particles[i];
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.life--;
+
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,3,0,Math.PI*2);
+  ctx.fill();
+
+  if(p.life<=0)particles.splice(i,1);
+ }
+ requestAnimationFrame(animate);
+}
+
+function startFireworks(){
+ setInterval(firework,700);
+ animate();
+}
+
+// FALLING FLOWERS
+function startFlowers(){
+ setInterval(()=>{
+  const flower=document.createElement("div");
+  flower.className="fall";
+  flower.innerText=["🌸","🌹","🌺","🌼","✨","💐"]
+   [Math.floor(Math.random()*6)];
+
+  flower.style.left=Math.random()*100+"vw";
+  flower.style.fontSize="25px";
+  flower.style.animationDuration=(4+Math.random()*4)+"s";
+
+  document.body.appendChild(flower);
+  setTimeout(()=>flower.remove(),8000);
+ },400);
+}
+
+</script>
+</body>
+</html>
